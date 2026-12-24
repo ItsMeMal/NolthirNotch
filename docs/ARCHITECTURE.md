@@ -2,140 +2,116 @@
 
 ## 1. Current implementation
 
-NolthirNotch uses a native Windows desktop shell with a web-based presentation layer:
+NolthirNotch uses a full-screen native desktop shell with the existing Fluent 2 preview as its frontend.
 
-- **Desktop runtime:** Tauri 2.13.1.
-- **Frontend:** React 19.3, Vite 8.4, and Lucide icons.
+- **Desktop runtime:** Tauri 2.
+- **Frontend host:** Vite.
+- **UI runtime:** the existing HTML/CSS/JavaScript preview, loaded from `index.html`.
 - **Native layer:** Rust.
-- **Local prototype persistence:** WebView local storage for task and theme preferences.
+- **Native shortcut:** Tauri global shortcut plugin, bridged to the frontend with an event.
 
-The first native window is transparent, borderless, always-on-top, and hidden until startup placement is complete. Rust positions it horizontally centered near the top of the primary monitor. A registered Tauri command resizes and repositions it between collapsed and expanded dimensions.
+The original `luminaos_for_windows_fluent_2_desktop_ui_preview.html` remains unchanged as the design reference. `index.html` is its runtime copy with the app title and native Alt+N event bridge.
 
-The implementation is a starting point, not the final multi-window architecture. The Dock, widget board, Quick Settings, and native integrations are not implemented yet.
+The Tauri window is borderless, always-on-top, omitted from the taskbar, and sized to the primary monitor. The frontend owns the Notch, Dock, widget board, Quick Settings, launcher, and simulated desktop windows inside that viewport.
+
+The previous React Notch panel in `src/main.jsx` and `src/styles.css` is not the current runtime entry point.
 
 ## 2. Architecture goals
 
-- Keep the desktop UI responsive and visually consistent.
-- Separate product state and feature logic from Windows-specific operations.
-- Make unavailable capabilities explicit and recoverable.
+- Preserve the established preview layout and interaction model.
+- Separate UI state from Windows-specific operations.
+- Replace simulated values with native adapters incrementally.
+- Keep unsupported capabilities explicit and recoverable.
 - Avoid unnecessary administrator privileges.
-- Keep the app single-instance and prevent duplicate overlays.
 - Handle display changes, DPI scaling, sleep/resume, and Windows session lifecycle.
-- Allow UI components to be tested without depending on live Windows hardware.
+- Ensure the overlay does not permanently block desktop interaction.
 
 ## 3. Logical layers
 
 ### Presentation layer
 
-Owns the visual surfaces and user interaction:
-- Dynamic Notch.
-- Dock and window previews.
+Currently implemented by the preview frontend:
+- Dynamic Notch and its pages.
+- Dock and application previews.
 - Desktop widget board and widget library.
 - Quick Settings.
 - Application Launcher.
-- Settings and utility windows.
+- Settings, utilities, Stage Manager, and Standby surfaces.
 
-The current React implementation covers the Notch shell, Overview, Media demo, Tasks, Focus Timer, and Settings.
-
-The presentation layer must not call Windows APIs directly. Native actions should go through application commands.
+The preview is interactive, but UI simulation is not equivalent to a Windows API integration.
 
 ### Application layer
 
 Coordinates use cases and application state:
-- Open, expand, collapse, and reposition surfaces.
-- Change Notch pages and widget layout.
+- Open, expand, and collapse Notch surfaces.
+- Navigate pages and configure widgets.
 - Launch or focus applications.
 - Apply user settings.
-- Execute approved desktop commands.
 - Coordinate notifications, media state, and background refreshes.
 
-The current Rust command surface contains set_notch_mode, which is responsible for native Notch window dimensions and placement.
-
-### Domain layer
-
-Defines stable concepts and behavior:
-- Notch pages and visibility.
-- Dock entries and running-app indicators.
-- Widget definitions and layouts.
-- Notification summaries and privacy rules.
-- Media session state.
-- User preferences and keyboard shortcuts.
-
-Domain logic should remain testable with mocked adapters as the project grows.
+Current native app behavior is deliberately small: Rust places the overlay on the primary monitor, keeps it on top, registers Alt+N, and emits the shortcut event to the frontend.
 
 ### Windows integration layer
 
-Future native adapters should provide narrow interfaces. Each adapter must report capability, current state, operation result, and errors.
+Native adapters are future work. Each adapter must expose capability, current state, operation result, and errors.
 
 | Adapter | Responsibility |
 | --- | --- |
-| Desktop Windowing | Transparent overlays, z-order, focus behavior, window activation, display bounds |
+| Desktop Windowing | Overlay hit testing, z-order, focus, window activation, display bounds |
 | Display Manager | Monitor enumeration, DPI, display changes, per-monitor placement |
 | Process & App Launcher | Installed-app discovery, launch, process/window tracking |
 | Media Session | Current session metadata and playback commands |
 | Notifications | Receive and manage supported Windows notifications |
-| Audio | Master and per-app volume, mute, and output selection where supported |
+| Audio | Master and per-app volume, mute, and output selection |
 | Network & Bluetooth | Connection state and supported user-controlled actions |
-| Display Controls | Brightness and Night Light capability where supported |
 | Device Metrics | CPU, RAM, GPU, storage, and battery telemetry |
 | Capture | Screenshot and pixel sampling |
 | Startup & Lifecycle | Startup registration, single-instance behavior, session and power events |
 
-A feature must check adapter capability before enabling its control. Windows API support can vary by device, driver, edition, and permission level.
+A feature must check adapter capability before enabling its control. Windows API support can vary by device, driver, edition, and permissions.
 
 ## 4. Runtime model
 
-The initial runtime is one small transparent Tauri window. It is resized between collapsed and expanded layouts through a Rust command. The first layout is positioned on the primary monitor.
+The current runtime is one full-screen Tauri webview covering the primary monitor. The frontend draws the preview's desktop composition, including the Notch, Dock, widgets, and panels. Alt+N is registered natively and forwarded as a frontend event.
 
-The intended next stage is a background desktop application with independently managed surfaces. The application should:
-- Start one primary process and prevent duplicate instances.
-- Create and destroy overlay surfaces deliberately.
-- Restore user preferences on startup.
-- Respond to display, DPI, sleep/resume, and session changes.
-- Keep periodic telemetry and refresh work bounded.
-- Shut down timers, listeners, and native handles cleanly.
+The next native stage must harden:
+- Click-through behavior outside interactive surfaces.
+- Focus and keyboard routing.
+- Display changes and mixed-DPI placement.
+- Taskbar interaction and overlay z-order.
+- Startup, single-instance behavior, and safe exit.
+- Sleep/resume and Windows session lifecycle.
 
-## 5. Persistence layer
+## 5. Persistence
 
-The first implementation stores tasks and theme preference in local webview storage. This is temporary and appropriate only for small frontend preferences.
+The preview currently stores much of its simulated state in browser storage. This is suitable for prototyping only.
 
-A later persistence layer should store:
-- Theme, accent, wallpaper, and appearance.
-- Notch and Dock configuration.
-- Widget layout and visibility.
-- Keyboard shortcuts.
-- Tasks, notes, hydration entries, and finance records.
-- Startup preferences.
+A later persistence layer should store theme, accent, wallpaper, Notch and Dock configuration, widget layout, shortcuts, tasks, notes, and user preferences behind a repository interface.
 
-Keep persistence behind a repository interface so UI and domain logic are not coupled to a specific database.
-
-## 6. Safety, privacy, and permissions
+## 6. Safety and permissions
 
 - Run as a standard user by default.
-- Request access only when a feature needs it.
+- Request permissions only when a feature needs them.
 - Explain microphone, screen capture, network transfer, and notification permissions.
-- Require explicit confirmation for shutdown, restart, or other disruptive actions.
-- Restrict AI-generated actions to an allowlist of supported commands.
-- Never execute arbitrary shell text received from an AI response.
-- Keep private notes and finance records local unless the user explicitly enables a sync feature.
-- Do not collect or transmit usage data by default.
+- Require confirmation for disruptive power actions.
+- Restrict AI-generated actions to an explicit allowlist.
+- Never execute arbitrary shell text from an AI response.
+- Keep private local data on-device unless the user explicitly enables sync.
 
-## 7. Performance and interaction requirements
+## 7. Performance requirements
 
 - Keep collapsed Notch rendering inexpensive.
-- Avoid high-frequency polling when event-driven APIs are available.
-- Use bounded refresh intervals for hardware metrics.
+- Prefer event-driven Windows APIs over high-frequency polling.
 - Avoid unnecessary layout recalculation during Dock magnification and Notch transitions.
 - Respect reduced-motion settings.
 - Ensure overlays do not permanently block clicks or keyboard focus.
-- Handle high-DPI and mixed-DPI multi-monitor layouts.
+- Handle high-DPI and mixed-DPI monitor layouts.
 
-## 8. Decisions still open
+## 8. Open decisions
 
-- Native Dock and secondary-window strategy.
-- Windows media, notification, audio, and device-metrics API approach.
+- Click-through strategy and independently managed overlay surfaces.
+- Native Dock and multi-monitor strategy.
+- Windows media, notification, audio, and device-metrics APIs.
 - Persistence technology and migration strategy.
 - Installer signing, update, and crash-diagnostic strategy.
 - Windows 10 compatibility baseline.
-
-The current Tauri + React + Vite + Rust foundation is established. Future implementation should preserve this boundary unless a tested technical reason requires a change.

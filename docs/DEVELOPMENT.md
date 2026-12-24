@@ -1,21 +1,19 @@
 # Development Setup
 
-## Current target
+## Target
 
-The first native target is Windows 11. Windows 10 compatibility is not declared yet and will be validated separately.
+The current native target is Windows 11. Windows 10 compatibility has not been declared.
 
 ## Prerequisites
 
-Install the following on a Windows development machine:
-
-- Node.js 20.19+ (or a supported newer LTS release) and npm.
+- Node.js 20.19+ and npm.
 - Rust stable with the MSVC toolchain.
 - Microsoft C++ Build Tools with **Desktop development with C++** selected.
 - Microsoft Edge WebView2 Runtime.
 
 See the [official Tauri Windows prerequisites](https://v2.tauri.app/start/prerequisites/).
 
-## Install dependencies
+## Install
 
 From the repository root:
 
@@ -23,21 +21,23 @@ From the repository root:
 npm install
 ```
 
-## Run in development mode
+## Run the app
 
 ```powershell
 npm run tauri:dev
 ```
 
-The Vite development server uses 127.0.0.1:1420. Tauri starts the native Notch window and connects it to that local frontend.
+The Vite server runs at `127.0.0.1:1420`. Tauri opens a borderless, full-screen overlay on the primary monitor. The app uses the existing preview UI from `index.html`; the original preview file remains untouched.
 
-To inspect the UI in a normal browser without launching Tauri:
+Use **Alt+F4** to close the development window.
+
+To run the same frontend in a normal browser:
 
 ```powershell
 npm run dev
 ```
 
-Browser mode is a visual development fallback. It does not provide native window behavior.
+Browser mode includes the preview interactions but does not provide the native global shortcut or Windows integration.
 
 ## Build
 
@@ -53,20 +53,20 @@ Build the Windows installer:
 npm run tauri:build
 ```
 
-The current Tauri bundle target is NSIS. Installer builds should be performed and verified on Windows.
+The bundle target is NSIS. Installer builds must be verified on Windows.
 
 ## Current native behavior
 
-- A transparent, borderless, always-on-top Notch window.
-- Initial placement centered horizontally near the top of the primary monitor.
-- Native resize and reposition when the Notch expands or collapses.
-- Alt+N toggles the Notch; Escape collapses it while expanded.
+- The Tauri window covers the primary monitor.
+- The window is borderless, always-on-top, and hidden from the taskbar.
+- Alt+N is registered by Tauri and forwarded to the preview's Dynamic Notch toggle.
+- The original preview supplies the Notch, Dock, widgets, launcher, Quick Settings, and utility UI.
 
-The Media page currently changes local demo state; it is not connected to Windows media sessions. Tasks and theme preference are stored in the webview local storage. Hardware status, notifications, Bluetooth, Wi-Fi, and audio are not connected yet.
+The preview's desktop data, media, device controls, and several utility actions remain simulations. They are not connected to Windows services yet.
 
 ## Troubleshooting
 
-- If the Rust target is missing, run `rustup default stable-x86_64-pc-windows-msvc`.
-- If the build cannot find the Windows linker, install the C++ Build Tools workload and restart the terminal.
-- If the window does not render, verify that WebView2 Runtime is installed.
-- If the dev server reports that port 1420 is occupied, stop the other process rather than changing the Tauri port without updating the Tauri configuration.
+- If Cargo is missing, install Rust with rustup and reopen PowerShell.
+- If the MSVC linker is missing, install the C++ Build Tools workload and restart the terminal.
+- If the window does not render, verify WebView2 Runtime is installed.
+- If port 1420 is occupied, stop the other process rather than changing the Tauri port alone.

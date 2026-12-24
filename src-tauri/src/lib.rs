@@ -202,9 +202,7 @@ fn open_start_menu() -> Result<(), String> {
 
 #[cfg(windows)]
 fn native_battery_status() -> (Option<u8>, bool) {
-    use windows_sys::Win32::System::SystemInformation::{
-        GetSystemPowerStatus, SYSTEM_POWER_STATUS,
-    };
+    use windows_sys::Win32::System::Power::{GetSystemPowerStatus, SYSTEM_POWER_STATUS};
 
     let mut status: SYSTEM_POWER_STATUS = unsafe { std::mem::zeroed() };
     let success = unsafe { GetSystemPowerStatus(&mut status) };

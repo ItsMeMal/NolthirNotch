@@ -14,15 +14,11 @@
       {
         "label": "main",
         "title": "NolthirNotch",
-        "width": 300,
-        "height": 72,
-        "minWidth": 300,
-        "minHeight": 72,
-        "maxWidth": 796,
-        "maxHeight": 480,
+        "width": 1280,
+        "height": 800,
         "resizable": false,
         "decorations": false,
-        "transparent": true,
+        "transparent": false,
         "shadow": false,
         "alwaysOnTop": true,
         "skipTaskbar": true,
@@ -30,13 +26,17 @@
       }
     ],
     "security": {
-      "capabilities": ["default"]
+      "capabilities": [
+        "default"
+      ]
     }
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
     "category": "Productivity",
-    "shortDescription": "A focused Windows desktop companion"
+    "shortDescription": "A Windows desktop companion with Dynamic Notch, Dock, and widgets"
   }
 }

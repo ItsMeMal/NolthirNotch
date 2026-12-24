@@ -10,21 +10,7 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "windows": [
-      {
-        "label": "main",
-        "title": "NolthirNotch",
-        "width": 1280,
-        "height": 800,
-        "resizable": false,
-        "decorations": false,
-        "transparent": false,
-        "shadow": false,
-        "alwaysOnTop": true,
-        "skipTaskbar": true,
-        "visible": false
-      }
-    ],
+    "windows": [],
     "security": {
       "capabilities": ["default"]
     }
@@ -33,7 +19,7 @@
     "active": true,
     "targets": ["nsis"],
     "category": "Productivity",
-    "shortDescription": "A Windows desktop companion with Dynamic Notch, Dock, and widgets",
+    "shortDescription": "Native Windows Dynamic Notch and floating taskbar overlays",
     "icon": ["icons/icon.ico"]
   }
 }

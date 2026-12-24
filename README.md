@@ -1,65 +1,37 @@
 # NolthirNotch
 
-NolthirNotch is a Windows desktop companion centered on a configurable Dynamic Notch, floating Dock, desktop Widgets, Quick Settings, and an application launcher.
+NolthirNotch is a native Windows customization utility. It adds two independent, transparent desktop overlays: a Dynamic Notch and a floating taskbar styled from the supplied Fluent 2 preview.
 
-## UI implementation
+## What runs
 
-The existing Fluent 2 desktop preview is the visual and interaction baseline. Its UI is now loaded by the native app instead of being replaced by a separate simplified React panel.
+- **Dynamic Notch:** its own small native window. Collapsed and expanded sizes are changed by the Rust backend; Alt+N toggles it globally.
+- **Floating Taskbar:** its own native window, positioned above the Windows taskbar. It lists real visible application windows, focuses them on click, and launches pinned executable paths.
+- **Pinned applications:** saved in the app configuration directory. Right-click a running application to pin it; right-click a pinned one to remove it.
+- **System data:** the clock, date, battery percentage, and charging state come from the device/Windows APIs.
 
-- [Open the original UI preview](./luminaos_for_windows_fluent_2_desktop_ui_preview.html).
-- `index.html` is the runtime copy used by Vite and Tauri.
-- The original preview file is preserved unchanged.
-- The native Tauri window covers the primary monitor so the Notch, Dock, widgets, launcher, and quick panels can share one viewport.
+## Explicitly not part of the runtime
 
-The current preview still simulates desktop data and several operating-system actions. A visual control must not be treated as a real Windows integration until its native adapter is implemented.
+The app does not draw a replacement desktop, wallpaper, desktop widgets, fake Start menu, launcher grid, sample windows, demo media, sample notifications, sample weather, or simulated system telemetry. The original preview HTML stays in the repository as a visual reference; it is not loaded as the application.
 
-## Current implementation
+## Development
 
-- Full-screen, borderless, always-on-top Tauri window on the primary monitor.
-- Original preview UI used as the application entry point.
-- Dynamic Notch pages and morphing states.
-- Dock, application launcher, Quick Settings, widget board, and utility windows from the preview.
-- Fluent 2 / Mica materials, light and dark themes, and existing preview animations.
-- Native Alt+N shortcut bridged to the preview's Notch toggle.
-
-**Not connected to Windows yet:** real media sessions, notifications, Wi-Fi/Bluetooth controls, audio mixer, hardware telemetry, process/window management, and actual power actions. Those preview controls remain simulated.
-
-## Run on Windows
-
-### Requirements
-
-- Node.js 20.19 or newer.
-- Rust stable with the MSVC toolchain.
-- Microsoft C++ Build Tools (Desktop development with C++).
-- Microsoft Edge WebView2 Runtime.
-
-### Install and launch
+Requirements: Node.js 20.19+, Rust stable/MSVC, Microsoft C++ Build Tools, and WebView2 Runtime.
 
 ```powershell
 npm install
 npm run tauri:dev
 ```
 
-The native app opens as a full-screen desktop overlay. Use **Alt+F4** to close the development window.
-
-Run the UI in a normal browser:
-
-```powershell
-npm run dev
-```
-
-Build a Windows installer:
+Build the Windows installer:
 
 ```powershell
 npm run tauri:build
 ```
 
-See [Development Setup](./docs/DEVELOPMENT.md) for details.
+## Controls
 
-## Documentation
+- **Alt+N:** expand/collapse the Dynamic Notch.
+- **Taskbar left-click:** focus an existing application window or launch a pinned executable.
+- **Taskbar right-click:** pin a running executable or unpin an existing one.
 
-- [Product specification](./docs/PRODUCT_SPEC.md)
-- [Feature catalogue](./docs/FEATURES.md)
-- [Architecture](./docs/ARCHITECTURE.md)
-- [Development setup](./docs/DEVELOPMENT.md)
-- [Roadmap](./docs/ROADMAP.md)
+The Windows taskbar is left intact. The custom floating taskbar is displayed as a separate overlay above it; this version does not hide or replace Explorer's taskbar.

@@ -1,7 +1,7 @@
 [package]
 name = "nolthirnotch"
 version = "0.1.0"
-description = "A focused Windows desktop companion"
+description = "Native Windows Dynamic Notch and floating taskbar overlays"
 authors = ["ItsMeMal"]
 edition = "2021"
 rust-version = "1.92"
@@ -14,5 +14,15 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2.8.1" }
 
 [dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
 tauri = { version = "2.13.1" }
 tauri-plugin-global-shortcut = "2.4.1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = [
+  "Win32_Foundation",
+  "Win32_System_SystemInformation",
+  "Win32_System_Threading",
+  "Win32_UI_WindowsAndMessaging"
+] }

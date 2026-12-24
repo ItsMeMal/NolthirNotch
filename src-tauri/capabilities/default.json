@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Minimal capability set for the NolthirNotch main window.",
-  "windows": ["main"],
+  "description": "Capability for NolthirNotch native Notch and Taskbar overlays.",
+  "windows": ["notch", "taskbar"],
   "permissions": ["core:event:default"]
 }

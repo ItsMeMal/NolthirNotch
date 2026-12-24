@@ -1,26 +1,28 @@
 # NolthirNotch
 
-NolthirNotch is a Windows desktop companion centered on a configurable Dynamic Notch, floating Dock, desktop Widgets, Quick Settings, and a lightweight application launcher.
+NolthirNotch is a Windows desktop companion centered on a configurable Dynamic Notch, floating Dock, desktop Widgets, Quick Settings, and an application launcher.
 
-The repository now contains the first native desktop foundation using **Tauri 2, React, Vite, and Rust**. The original HTML design prototype is preserved as a reference.
+## UI implementation
 
-## UI reference
+The existing Fluent 2 desktop preview is the visual and interaction baseline. Its UI is now loaded by the native app instead of being replaced by a separate simplified React panel.
 
-[Open the original LuminaOS / Fluent 2 desktop UI preview](./luminaos_for_windows_fluent_2_desktop_ui_preview.html).
+- [Open the original UI preview](./luminaos_for_windows_fluent_2_desktop_ui_preview.html).
+- `index.html` is the runtime copy used by Vite and Tauri.
+- The original preview file is preserved unchanged.
+- The native Tauri window covers the primary monitor so the Notch, Dock, widgets, launcher, and quick panels can share one viewport.
 
-The preview is a browser-side interaction model. It remains unchanged and is not the native application.
+The current preview still simulates desktop data and several operating-system actions. A visual control must not be treated as a real Windows integration until its native adapter is implemented.
 
 ## Current implementation
 
-- Transparent, borderless, always-on-top native Notch window.
-- Collapsed and expanded Notch states.
-- Native window resizing and top-center placement on the primary monitor.
-- Overview, Media, Tasks, Focus Timer, and Settings pages.
-- Local task and appearance persistence.
-- Keyboard shortcut: Alt+N to toggle, Escape to collapse.
-- Browser development fallback for UI work.
+- Full-screen, borderless, always-on-top Tauri window on the primary monitor.
+- Original preview UI used as the application entry point.
+- Dynamic Notch pages and morphing states.
+- Dock, application launcher, Quick Settings, widget board, and utility windows from the preview.
+- Fluent 2 / Mica materials, light and dark themes, and existing preview animations.
+- Native Alt+N shortcut bridged to the preview's Notch toggle.
 
-The Media page is demo-only. Windows media sessions, notification access, live hardware data, Dock, and Quick Settings are not connected yet.
+**Not connected to Windows yet:** real media sessions, notifications, Wi-Fi/Bluetooth controls, audio mixer, hardware telemetry, process/window management, and actual power actions. Those preview controls remain simulated.
 
 ## Run on Windows
 
@@ -38,7 +40,9 @@ npm install
 npm run tauri:dev
 ```
 
-Run only the frontend in a browser:
+The native app opens as a full-screen desktop overlay. Use **Alt+F4** to close the development window.
+
+Run the UI in a normal browser:
 
 ```powershell
 npm run dev
@@ -50,7 +54,7 @@ Build a Windows installer:
 npm run tauri:build
 ```
 
-See [Development Setup](./docs/DEVELOPMENT.md) for the complete instructions.
+See [Development Setup](./docs/DEVELOPMENT.md) for details.
 
 ## Documentation
 
@@ -59,20 +63,3 @@ See [Development Setup](./docs/DEVELOPMENT.md) for the complete instructions.
 - [Architecture](./docs/ARCHITECTURE.md)
 - [Development setup](./docs/DEVELOPMENT.md)
 - [Roadmap](./docs/ROADMAP.md)
-
-## Project status
-
-| Area | Status |
-| --- | --- |
-| HTML design reference | Available |
-| Native Tauri shell | Implemented, needs Windows build verification |
-| Dynamic Notch window | Initial implementation |
-| Tasks and focus timer | Local UI implementation |
-| Windows media integration | Not started |
-| Windows notifications and device metrics | Not started |
-| Dock, widgets, and Quick Settings | Not started |
-| Installer verification | Not started |
-
-## Development principle
-
-Preserve the existing visual direction and build native behavior behind explicit integration boundaries. Do not treat simulated UI state as live Windows system state.

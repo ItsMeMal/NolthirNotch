@@ -1,80 +1,66 @@
 # Implementation Roadmap
 
-This roadmap separates the existing visual prototype from the native product. A phase is complete only when its acceptance criteria are demonstrated in the running desktop application.
+A visual control is complete only when its behavior is verified in the running Windows app and, where relevant, connected to a real Windows capability.
 
-## Phase 0 — Product baseline and documentation
+## Phase 0 — Product baseline
 
 **Status: Complete**
 
-- [x] Inspect the existing repository and UI preview.
-- [x] Record the current feature inventory.
-- [x] Document product scope and prototype limitations.
-- [x] Define the integration boundaries.
-- [x] Select the initial native stack after checking current Tauri and Vite guidance.
+- [x] Audit the repository and existing preview.
+- [x] Record product scope and UI reference.
+- [x] Document the target architecture and integration boundaries.
 
-## Phase 1 — Native desktop proof of concept
+## Phase 1 — Preview-matched native shell
 
-**Status: Initial implementation committed; Windows build verification pending**
+**Status: Implemented in code; Windows verification pending**
 
-- [x] Create the Tauri 2 + React + Vite + Rust project foundation.
-- [x] Create a transparent, borderless, always-on-top native Notch window.
-- [x] Add a Rust command to resize and position the Notch.
-- [x] Center the Notch horizontally near the top of the primary monitor.
-- [x] Add a browser-only development fallback.
-- [ ] Verify the native window on a Windows 11 machine.
-- [ ] Validate focus behavior, click routing, and taskbar interaction.
+- [x] Use the existing Fluent 2 preview as the app frontend.
+- [x] Preserve the original preview file unchanged.
+- [x] Host the UI in Tauri 2.
+- [x] Size and position the native window to the primary monitor.
+- [x] Register Alt+N natively and forward the event to the Notch.
+- [ ] Verify native rendering and interactions on Windows 11.
+- [ ] Validate click routing, taskbar behavior, and safe app exit.
 - [ ] Validate multi-monitor placement, DPI scaling, sleep/resume, and display changes.
-- [ ] Add a tray entry and safe app-exit behavior.
 
-**Exit criteria:** a Windows build displays a stable Notch overlay, can expand/collapse without stealing focus unexpectedly, and remains usable across common display layouts.
+**Exit criteria:** the native app renders the same layout as the preview, with stable Notch, Dock, widget, launcher, and Quick Settings behavior.
 
-## Phase 2 — Dynamic Notch foundation
+## Phase 2 — Native overlay behavior
 
-**Status: Started**
-
-- [x] Implement collapsed and expanded Notch states.
-- [x] Implement page navigation for Overview, Media demo, Tasks, Focus Timer, and Settings.
-- [x] Implement local task and theme persistence.
-- [x] Add Alt+N and Escape keyboard shortcuts.
-- [ ] Implement configurable page visibility/order.
-- [ ] Implement theme, accent, dimensions, style, and position settings.
-- [ ] Move local persistence behind a repository interface.
-- [ ] Add automated frontend and Rust tests.
-
-**Exit criteria:** Notch interactions work in the native app, settings survive restart, and animations remain smooth at common display scales.
+- [ ] Click-through outside interactive surfaces.
+- [ ] Reliable keyboard and focus routing.
+- [ ] Tray entry, startup option, and safe exit.
+- [ ] Persist Notch, Dock, widget, and theme preferences.
+- [ ] Multi-monitor and mixed-DPI support.
 
 ## Phase 3 — Essential Windows integrations
 
-- [ ] Media session metadata and playback controls.
-- [ ] Native notification access and privacy handling.
-- [ ] Battery and basic system metrics.
+- [ ] Media session metadata and playback.
+- [ ] Native notification access and privacy controls.
+- [ ] Battery and system metrics.
 - [ ] Supported audio controls.
-- [ ] Screenshot capture.
-- [ ] Application launch and focus.
+- [ ] Application discovery, launch, focus, and running-app indicators.
 
-**Exit criteria:** each shipped control is connected to a real Windows capability, exposes unsupported/error states, and passes manual tests on supported Windows versions.
+**Exit criteria:** each shipped control reports real Windows state, unsupported capabilities, and operation errors correctly.
 
-## Phase 4 — Dock, Launcher, and Widgets
+## Phase 4 — Dock, Launcher, and Widgets hardening
 
-- [ ] Implement Dock positioning, pinning, running-app indicators, magnification, and auto-hide.
-- [ ] Implement application search and installed-app launch.
-- [ ] Implement widget board, library, layout editing, and persistence.
-- [ ] Add clock, notes, tasks, calendar, music, battery, and system-monitor widgets.
+- [ ] Connect Dock entries to installed/running Windows applications.
+- [ ] Implement persistent pinning, positioning, and auto-hide.
+- [ ] Implement application search against installed apps.
+- [ ] Persist widget layout and visibility.
+- [ ] Add real system data sources for clock, battery, and system-monitor widgets.
 - [ ] Add multi-monitor display rules.
 
-**Exit criteria:** Dock, Launcher, and widgets restore their configuration and behave correctly across display changes and app restarts.
-
-## Phase 5 — Utility modules and advanced services
+## Phase 5 — Utility integrations
 
 - [ ] Local Wi-Fi file transfer with pairing and authentication.
-- [ ] Color Picker and Voice Recorder.
-- [ ] Weather and currency services.
+- [ ] Color Picker and Voice Recorder native permission handling.
+- [ ] Weather and currency data providers.
 - [ ] Prayer-time configuration and calculation source.
-- [ ] Finance Tracker with local storage.
-- [ ] AI commands with a strict allowlist and confirmation rules.
-- [ ] Standby mode and additional personalization.
-
-**Exit criteria:** each module has a documented data source, permission model, offline/error state, and tests.
+- [ ] Local persistence for finance and personal data.
+- [ ] AI commands restricted to a strict allowlist and confirmation rules.
+- [ ] Real Windows power actions only with explicit confirmation.
 
 ## Phase 6 — Release hardening
 
@@ -84,18 +70,5 @@ This roadmap separates the existing visual prototype from the native product. A 
 - [ ] Crash handling and diagnostic export.
 - [ ] Performance and memory profiling.
 - [ ] Accessibility and keyboard-only review.
-- [ ] Windows 10 compatibility decision, if still in scope.
-- [ ] Final regression across monitor layouts, DPI settings, and sleep/resume.
-
-**Exit criteria:** repeatable installation, upgrade, launch, use, and uninstall on the declared supported Windows versions.
-
-## First usable release recommendation
-
-Keep the first usable release focused:
-1. Native overlay foundation.
-2. Dynamic Notch with overview, media, notifications, tasks, and timer.
-3. Basic Dock and application launcher.
-4. Real media and notification integration.
-5. Theme, position, keyboard shortcuts, and persistent settings.
-
-Defer AI, finance tracking, Wi-Fi transfer, and larger utility modules until the core desktop behavior is stable.
+- [ ] Windows 10 compatibility decision, if needed.
+- [ ] Regression across monitor layouts, DPI settings, and sleep/resume.

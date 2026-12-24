@@ -18,6 +18,7 @@ Rust exposes these commands to the two surfaces:
 - `get_system_status`: reads actual battery and charging state using `GetSystemPowerStatus`.
 - `get_taskbar_data`: enumerates visible top-level Windows application windows using `EnumWindows`, obtains titles and executable paths, and reads saved pinned applications.
 - `focus_window`: restores and focuses the selected native HWND.
+- `open_start_menu`: invokes the real Windows Start key.
 - `launch_app`: starts a validated executable path.
 - `pin_app` / `unpin_app`: persist real executable paths to `pinned-apps.json` in the app configuration directory.
 - `set_notch_mode`: resizes and recenters the Notch native window.

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"><\/script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     try {
       if (window.tailwind) {
@@ -190,7 +190,8 @@
       animation-delay: calc(var(--stagger-i, 0) * 42ms);
     }
 
-    /* ============================================================
+    
+/* ============================================================
        DYNAMIC NOTCH — SPRING MORPH, AMBIENT AURA & CHOREOGRAPHY
        ============================================================ */
     .notch-aura {
@@ -268,124 +269,8 @@
     .notch-pill-in { animation: notchPillIn 0.28s var(--ease-spring) forwards; }
     .notch-pulse { animation: notchPulsePop 0.36s var(--ease-spring); }
 
-    /* Quick Settings & Start Menu Smooth Sheets */
-    .qs-panel {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(18px) scale(0.94);
-      transform-origin: bottom right;
-      transition: opacity 0.24s var(--ease-out),
-                  transform 0.38s var(--ease-spring),
-                  visibility 0.24s ease;
-    }
-    .qs-panel.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-    }
-
-    .launcher-bd {
-      display: flex;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.24s var(--ease-out), visibility 0.24s ease;
-    }
-    .launcher-bd.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-    .launcher-panel {
-      transform: translateY(24px) scale(0.95);
-      transform-origin: bottom center;
-      transition: transform 0.40s var(--ease-spring);
-    }
-    .launcher-bd.is-open .launcher-panel { transform: translateY(0) scale(1); }
-
-    /* Windows 11 Toggle Switch */
-    .win-toggle {
-      position: relative;
-      width: 38px;
-      height: 20px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      transition: background-color 0.22s ease, border-color 0.22s ease;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    html.theme-light .win-toggle {
-      background: rgba(15, 23, 42, 0.14);
-      border-color: rgba(15, 23, 42, 0.24);
-    }
-    .win-toggle::after {
-      content: '';
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #e2e8f0;
-      transition: transform 0.28s var(--ease-spring), background-color 0.2s ease, width 0.15s ease;
-    }
-    .win-toggle:active::after { width: 18px; }
-    html.theme-light .win-toggle:not(.on)::after { background: #475569; }
-    .win-toggle.on {
-      background: var(--accent);
-      border-color: rgba(255, 255, 255, 0.35);
-    }
-    .win-toggle.on::after {
-      transform: translateX(18px);
-      background: #ffffff;
-    }
-
-    /* Windows 11 Range Slider */
-    input[type="range"].fluent-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 5px;
-      border-radius: 999px;
-      background: linear-gradient(
-        to right,
-        var(--accent-hi) 0%,
-        var(--accent-hi) var(--pct, 50%),
-        rgba(148, 163, 184, 0.30) var(--pct, 50%),
-        rgba(148, 163, 184, 0.30) 100%
-      );
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"].fluent-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 3px solid var(--accent);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
-      transition: transform 0.2s var(--ease-spring);
-    }
-    input[type="range"].fluent-slider::-webkit-slider-thumb:hover { transform: scale(1.22); }
-
-    /* Quick Settings Split Tile */
-    .qs-split {
-      border: 1px solid var(--border-soft);
-      background: var(--pill-bg);
-      transition: border-color 0.2s ease, background-color 0.22s ease, transform 0.2s var(--ease-spring);
-    }
-    .qs-split.active {
-      background: var(--accent);
-      border-color: rgba(255, 255, 255, 0.28);
-      color: #ffffff;
-      box-shadow: 0 10px 22px -12px rgba(0, 120, 212, 0.85);
-    }
-
-    /* Scrollbars */
+    
+/* Scrollbars */
     .fluent-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
     .fluent-scroll::-webkit-scrollbar-track { background: transparent; }
     .fluent-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.26); border-radius: 999px; }
@@ -393,99 +278,8 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Living Aurora Wallpaper Orbs */
-    @keyframes orbFloatA {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      33% { transform: translate3d(5%, -4%, 0) scale(1.08); }
-      66% { transform: translate3d(-4%, 5%, 0) scale(0.95); }
-    }
-    @keyframes orbFloatB {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      40% { transform: translate3d(-6%, 5%, 0) scale(1.12); }
-      75% { transform: translate3d(4%, -3%, 0) scale(0.94); }
-    }
-    @keyframes orbFloatC {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); }
-      50% { transform: translate3d(6%, 6%, 0) scale(0.92); }
-    }
-    .orb-a { animation: orbFloatA 19s ease-in-out infinite; will-change: transform; }
-    .orb-b { animation: orbFloatB 24s ease-in-out infinite; will-change: transform; }
-    .orb-c { animation: orbFloatC 28s ease-in-out infinite; will-change: transform; }
-
-    @keyframes cloudDrift {
-      0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(9px); }
-    }
-    .cloud-drift { animation: cloudDrift 9s ease-in-out infinite; }
-
-    @keyframes waveShift {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .wave-anim-1 { animation: waveShift 6.5s linear infinite; }
-    .wave-anim-2 { animation: waveShift 9.5s linear infinite reverse; }
-
-    @keyframes waterSplashPop {
-      0% { transform: scale(1); }
-      40% { transform: scale(1.16) rotate(-2deg); }
-      100% { transform: scale(1) rotate(0); }
-    }
-    .water-splash { animation: waterSplashPop 0.45s var(--ease-spring); }
-
-    @keyframes bubbleRise {
-      0% { transform: translateY(0) scale(0.8); opacity: 0; }
-      25% { opacity: 0.72; }
-      100% { transform: translateY(-48px) scale(1.12); opacity: 0; }
-    }
-    .bubble { animation: bubbleRise 3.4s ease-in infinite; }
-
-    @keyframes eqBounce {
-      0%, 100% { height: 4px; }
-      50% { height: 14px; }
-    }
-    .eq-bar {
-      width: 2.5px;
-      border-radius: 999px;
-      background: var(--accent-hi);
-      height: 5px;
-      transition: height 0.2s ease;
-    }
-    .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.72s ease-in-out infinite; }
-    .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.56s ease-in-out infinite 0.14s; }
-    .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.80s ease-in-out infinite 0.28s; }
-    .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.62s ease-in-out infinite 0.10s; }
-
-    @keyframes vinylSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .vinyl-spin { animation: vinylSpin 14s linear infinite; }
-    .vinyl-paused { animation-play-state: paused; }
-
-    @keyframes kenBurns {
-      0%, 100% { transform: scale(1) translate(0, 0); }
-      50% { transform: scale(1.09) translate(-2%, -1.5%); }
-    }
-    .ken-burns { animation: kenBurns 12s ease-in-out infinite; }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes winCloseOut {
-      from { opacity: 1; transform: scale(1); filter: blur(0); }
-      to { opacity: 0; transform: scale(0.92) translateY(14px); filter: blur(6px); }
-    }
-    .pop-in { animation: popIn 0.26s var(--ease-spring) forwards; }
-    .win-closing { animation: winCloseOut 0.19s var(--ease-out) forwards !important; pointer-events: none !important; }
-    .win-snap-anim {
-      transition: left 0.34s var(--ease-fluid),
-                  top 0.34s var(--ease-fluid),
-                  width 0.34s var(--ease-fluid),
-                  height 0.34s var(--ease-fluid) !important;
-    }
-
-    /* Dock Auto-hide & Flagship Windows 11 Taskbar Island */
+    
+/* Dock Auto-hide & Flagship Windows 11 Taskbar Island */
     .dock-container {
       transition: transform 0.36s var(--ease-spring), opacity 0.24s ease;
     }
@@ -664,44 +458,8 @@
     }
     html.theme-light .dock-show-desk { background: rgba(15, 23, 42, 0.18); }
 
-    /* Window Chrome Controls & Snap Layout Popover (Restored cleanly) */
-    .win-resize-handle {
-      position: absolute;
-      right: 2px;
-      bottom: 2px;
-      width: 16px;
-      height: 16px;
-      cursor: nwse-resize;
-      opacity: 0.45;
-      z-index: 20;
-      transition: opacity 0.18s ease;
-    }
-    .win-resize-handle:hover { opacity: 0.95; }
-    .win-ctrl-close:hover {
-      background: #e81123;
-      color: #ffffff;
-    }
-    .snap-wrap { position: relative; }
-    .snap-popover {
-      position: absolute;
-      top: 100%;
-      right: 0;
-      padding-top: 6px;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(-4px) scale(0.96);
-      transition: opacity 0.18s ease, transform 0.2s var(--ease-out), visibility 0.18s ease;
-      z-index: 40;
-    }
-    .snap-wrap:hover .snap-popover {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-    }
-
-    /* Dock Tooltip & Baseline Indicator */
+    
+/* Dock Tooltip & Baseline Indicator */
     .dock-slot {
       position: relative;
       display: flex;
@@ -781,139 +539,60 @@
       transform: translateY(-50%) translateX(0) scale(1);
     }
 
-    /* Sticky Note Lines */
-    .sticky-lines {
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent,
-        transparent 22px,
-        rgba(245, 158, 11, 0.14) 22px,
-        rgba(245, 158, 11, 0.14) 23px
-      );
-      line-height: 23px;
-    }
-  
+    
     html, body, #root {
-      width: 100%;
-      height: 100%;
-      min-width: 0;
-      min-height: 0;
-      margin: 0;
-      overflow: hidden;
-      background: transparent !important;
+      width: 100%; height: 100%; min-width: 0; min-height: 0;
+      margin: 0; overflow: hidden; background: transparent !important;
     }
-    body {
-      color: var(--text-main, #f8fafc);
-      background: transparent !important;
-      user-select: none;
-      -webkit-user-select: none;
-    }
+    body { color: var(--text-main, #f8fafc); background: transparent !important; user-select: none; -webkit-user-select: none; }
     body[data-surface="notch"] #dock-root,
     body[data-surface="notch"] #dock-hover-edge { display: none !important; }
     body[data-surface="taskbar"] #notch-root,
     body[data-surface="taskbar"] #notch-aura { display: none !important; }
     #notch-root {
-      position: fixed;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      overflow: hidden;
-      cursor: pointer;
-      z-index: 520;
+      position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+      overflow: hidden; cursor: pointer; z-index: 520;
     }
     #notch-aura {
-      position: fixed;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(820px, 90vw);
-      height: 90px;
-      pointer-events: none;
-      z-index: 515;
+      position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+      width: min(820px, 90vw); height: 90px; pointer-events: none; z-index: 515;
     }
-    #dock-root {
-      position: fixed;
-      z-index: 500;
-    }
-    .native-notch-overview {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    #dock-root { position: fixed; z-index: 500; }
+    .native-notch-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .native-status-card {
-      min-width: 0;
-      border: 1px solid rgba(255,255,255,.09);
-      border-radius: 18px;
-      background: rgba(255,255,255,.055);
-      padding: 14px;
+      min-width: 0; border: 1px solid rgba(255,255,255,.09);
+      border-radius: 18px; background: rgba(255,255,255,.055); padding: 14px;
     }
     .native-status-label {
-      color: rgba(226,232,240,.58);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
+      color: rgba(226,232,240,.58); font-size: 10px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
     }
     .native-status-value {
-      margin-top: 7px;
-      color: #f8fafc;
-      font-size: 24px;
-      font-weight: 700;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
+      margin-top: 7px; color: #f8fafc; font-size: 24px; font-weight: 700;
+      line-height: 1.1; font-variant-numeric: tabular-nums;
     }
-    .native-status-sub {
-      margin-top: 5px;
-      color: rgba(226,232,240,.62);
-      font-size: 11px;
-    }
+    .native-status-sub { margin-top: 5px; color: rgba(226,232,240,.62); font-size: 11px; }
     .native-window-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      padding: 9px 10px;
-      border-radius: 12px;
-      color: rgba(255,255,255,.9);
-      text-align: left;
-      transition: background .18s ease;
+      display: flex; align-items: center; gap: 10px; min-width: 0;
+      padding: 9px 10px; border-radius: 12px; color: rgba(255,255,255,.9);
+      text-align: left; transition: background .18s ease;
     }
     .native-window-row:hover { background: rgba(255,255,255,.08); }
     .native-window-row-title {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-size: 11px;
-      font-weight: 600;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      font-size: 11px; font-weight: 600;
     }
     .native-app-monogram {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: white;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: -.04em;
+      width: 42px; height: 42px; border-radius: 12px; display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+      color: white; font-size: 12px; font-weight: 800; letter-spacing: -.04em;
       background: linear-gradient(145deg, rgba(57,164,224,.85), rgba(31,74,138,.96));
       box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 6px 14px rgba(0,0,0,.24);
     }
-    .native-empty {
-      padding: 14px;
-      color: rgba(226,232,240,.52);
-      font-size: 11px;
-      text-align: center;
-    }
-    .native-add-hint {
-      color: rgba(226,232,240,.48);
-      font-size: 10px;
-    }
-    @media (max-width: 560px) {
-      .native-notch-overview { grid-template-columns: 1fr; }
-    }
+    .native-empty { padding: 14px; color: rgba(226,232,240,.52); font-size: 11px; text-align: center; }
+    .dock-start-mark { display:grid; grid-template-columns:repeat(2, 1fr); gap:2px; width:18px; height:18px; transform:perspective(40px) rotateY(-8deg); }
+    .dock-start-mark span { background:#60cdff; border-radius:1px; }
+    @media (max-width: 560px) { .native-notch-overview { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>

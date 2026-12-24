@@ -195,6 +195,11 @@ fn focus_window(hwnd: u64) -> Result<(), String> {
     native_focus_window(hwnd)
 }
 
+#[tauri::command]
+fn open_start_menu() -> Result<(), String> {
+    native_open_start_menu()
+}
+
 #[cfg(windows)]
 fn native_battery_status() -> (Option<u8>, bool) {
     use windows_sys::Win32::System::SystemInformation::{
@@ -337,6 +342,21 @@ fn native_focus_window(_hwnd: u64) -> Result<(), String> {
     Err("Window focusing is currently supported on Windows only".to_string())
 }
 
+#[cfg(windows)]
+fn native_open_start_menu() -> Result<(), String> {
+    use windows_sys::Win32::UI::Input::KeyboardAndMouse::keybd_event;
+    unsafe {
+        keybd_event(0x5B, 0, 0, 0);
+        keybd_event(0x5B, 0, 0x0002, 0);
+    }
+    Ok(())
+}
+
+#[cfg(not(windows))]
+fn native_open_start_menu() -> Result<(), String> {
+    Err("The Windows Start menu is only available on Windows".to_string())
+}
+
 pub fn run() {
     tauri::Builder::default()
         .plugin(
@@ -357,7 +377,8 @@ pub fn run() {
             pin_app,
             unpin_app,
             launch_app,
-            focus_window
+            focus_window,
+            open_start_menu
         ])
         .setup(|app| {
             let config_dir = app.path().app_config_dir()?;

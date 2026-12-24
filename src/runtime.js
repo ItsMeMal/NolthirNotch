@@ -277,9 +277,6 @@ function renderTaskbar(data) {
     '</div>';
   }).join("");
 
-  const pinHint = items.length
-    ? "Right-click a running app to pin it."
-    : "Open an app, then right-click it here to pin.";
   const battery = data.battery_percent == null ? "—" : String(data.battery_percent) + "%";
   const charging = data.charging ? " · Charging" : "";
 
@@ -287,10 +284,10 @@ function renderTaskbar(data) {
   root.innerHTML =
     '<div class="dock-glass-bg" aria-hidden="true"></div>' +
     '<div class="dock-slot">' +
-      '<button id="dock-add-hint" class="dock-item dock-start-btn rounded-[12px] flex items-center justify-center text-sec shrink-0" style="width:42px;height:42px;" title="' + escapeHtml(pinHint) + '" aria-label="Pin running applications">' +
-        '<span class="text-xl leading-none">＋</span>' +
+      '<button id="dock-start" class="dock-item dock-start-btn rounded-[12px] flex items-center justify-center shrink-0" style="width:42px;height:42px;" title="Open Windows Start" aria-label="Open Windows Start">' +
+        '<span class="dock-start-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>' +
       '</button>' +
-      '<div class="dock-tooltip px-2.5 py-1 rounded-xl mica-strong text-[10px] font-semibold shadow-xl">Pin running app</div>' +
+      '<div class="dock-tooltip px-2.5 py-1 rounded-xl mica-strong text-[10px] font-semibold shadow-xl">Start</div>' +
     '</div>' +
     '<div class="relative z-10 w-px h-6 mx-1 dock-sep"></div>' +
     appsHtml +
@@ -311,7 +308,7 @@ function renderTaskbar(data) {
   root.onmousemove = handleDockMagnify;
   root.onmouseleave = resetDockMagnify;
 
-  root.querySelectorAll("[data-app-index]").forEach((button) => {
+  root.querySelectorAll("button[data-app-index]").forEach((button) => {
     button.addEventListener("click", async () => {
       const item = items[Number(button.dataset.appIndex)];
       if (!item) return;
@@ -336,12 +333,11 @@ function renderTaskbar(data) {
     });
   });
 
-  const hint = document.getElementById("dock-add-hint");
-  if (hint) {
-    hint.addEventListener("click", () => {
-      hint.title = pinHint;
-      hint.classList.add("is-active");
-      window.setTimeout(() => hint.classList.remove("is-active"), 500);
+  const start = document.getElementById("dock-start");
+  if (start) {
+    start.addEventListener("click", async () => {
+      try { await invoke("open_start_menu"); }
+      catch (error) { console.error("Unable to open Windows Start:", error); }
     });
   }
 }

@@ -33,5 +33,6 @@ npm run tauri:build
 - **Alt+N:** expand/collapse the Dynamic Notch.
 - **Taskbar left-click:** focus an existing application window or launch a pinned executable.
 - **Taskbar right-click:** pin a running executable or unpin an existing one.
+- **Taskbar Start button:** opens the real Windows Start menu.
 
 The Windows taskbar is left intact. The custom floating taskbar is displayed as a separate overlay above it; this version does not hide or replace Explorer's taskbar.

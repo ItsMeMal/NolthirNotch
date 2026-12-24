@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { invoke, isTauri } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import {
   ArrowUpRight, BatteryCharging, Bell, CalendarDays, Check, ChevronDown,
   ChevronUp, Circle, CircleCheck, Clock3, Command, Headphones, Home,
@@ -62,6 +63,7 @@ function formatCountdown(seconds) {
 
 function App() {
   const [expanded, setExpanded] = useState(false);
+  const expandedRef = useRef(false);
   const [activeTab, setActiveTab] = useState("overview");
   const [now, setNow] = useState(() => new Date());
   const [theme, setTheme] = useState(() => window.localStorage.getItem(THEME_KEY) || "dark");
@@ -117,33 +119,51 @@ function App() {
   }, [toast]);
 
   useEffect(() => {
+    if (nativeApp) {
+      let unlisten = null;
+      let cancelled = false;
+      listen("notch-toggle", () => { void toggleExpanded(); })
+        .then((stopListening) => {
+          if (cancelled) stopListening();
+          else unlisten = stopListening;
+        })
+        .catch((error) => setToast("Global shortcut unavailable: " + String(error)));
+      return () => {
+        cancelled = true;
+        if (unlisten) unlisten();
+      };
+    }
     function handleShortcut(event) {
       if (event.altKey && event.key.toLowerCase() === "n") {
         event.preventDefault();
         toggleExpanded();
       }
-      if (event.key === "Escape" && expanded) {
+      if (event.key === "Escape" && expandedRef.current) {
         event.preventDefault();
         toggleExpanded(false);
       }
     }
     window.addEventListener("keydown", handleShortcut);
     return () => window.removeEventListener("keydown", handleShortcut);
-  });
+  }, []);
 
-  async function toggleExpanded(nextValue = !expanded) {
+  async function toggleExpanded(nextValue) {
+    const previousValue = expandedRef.current;
+    const next = typeof nextValue === "boolean" ? nextValue : !previousValue;
+    expandedRef.current = next;
     try {
-      if (nativeApp) await invoke("set_notch_mode", { expanded: nextValue });
-      setExpanded(nextValue);
-      if (!nextValue) setActiveTab("overview");
+      if (nativeApp) await invoke("set_notch_mode", { expanded: next });
+      setExpanded(next);
+      if (!next) setActiveTab("overview");
     } catch (error) {
+      expandedRef.current = previousValue;
       setToast("Unable to resize Notch: " + String(error));
     }
   }
 
   async function openTab(tabId) {
     setActiveTab(tabId);
-    if (!expanded) await toggleExpanded(true);
+    if (!expandedRef.current) await toggleExpanded(true);
   }
 
   function addTask(event) {

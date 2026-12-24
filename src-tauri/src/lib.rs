@@ -1,8 +1,8 @@
 #![cfg_attr(mobile, tauri::mobile_entry_point)]
 
-use tauri::{LogicalPosition, LogicalSize, Manager, WebviewWindow};
+use tauri::{Emitter, LogicalPosition, LogicalSize, Manager, WebviewWindow};
 
-const COLLAPSED_WIDTH: f64 = 284.0;
+const COLLAPSED_WIDTH: f64 = 300.0;
 const COLLAPSED_HEIGHT: f64 = 72.0;
 const EXPANDED_WIDTH: f64 = 796.0;
 const EXPANDED_HEIGHT: f64 = 480.0;
@@ -51,6 +51,17 @@ pub fn run() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![set_notch_mode])
         .setup(|app| {
+            app.handle().plugin(
+                tauri_plugin_global_shortcut::Builder::new()
+                    .with_shortcuts(["alt+n"])?
+                    .with_handler(|app, _shortcut, event| {
+                        if event.state == tauri_plugin_global_shortcut::ShortcutState::Pressed {
+                            let _ = app.emit("notch-toggle", ());
+                        }
+                    })
+                    .build(),
+            )?;
+
             let window = app
                 .get_webview_window("main")
                 .ok_or_else(|| std::io::Error::other("Main Notch window was not created"))?;

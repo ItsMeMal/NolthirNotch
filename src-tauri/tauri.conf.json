@@ -37,6 +37,7 @@
       "nsis"
     ],
     "category": "Productivity",
-    "shortDescription": "A Windows desktop companion with Dynamic Notch, Dock, and widgets"
+    "shortDescription": "A Windows desktop companion with Dynamic Notch, Dock, and widgets",
+    "icon": []
   }
 }

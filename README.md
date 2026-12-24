@@ -1,44 +1,78 @@
 # NolthirNotch
 
-NolthirNotch is a planned Windows desktop companion centered on a configurable Dynamic Notch, floating Dock, desktop Widgets, Quick Settings, and a lightweight application launcher.
+NolthirNotch is a Windows desktop companion centered on a configurable Dynamic Notch, floating Dock, desktop Widgets, Quick Settings, and a lightweight application launcher.
 
-The current repository is at the **interactive UI prototype stage**. The existing preview is the UX reference for the first implementation; it is not a native Windows application yet.
+The repository now contains the first native desktop foundation using **Tauri 2, React, Vite, and Rust**. The original HTML design prototype is preserved as a reference.
 
-## UI preview
+## UI reference
 
-Open the [LuminaOS / Fluent 2 desktop UI preview](./luminaos_for_windows_fluent_2_desktop_ui_preview.html) in a modern browser.
+[Open the original LuminaOS / Fluent 2 desktop UI preview](./luminaos_for_windows_fluent_2_desktop_ui_preview.html).
 
-The preview currently uses browser-side JavaScript state and simulated system data. It demonstrates interaction and visual behavior, but it does not yet control Windows, read live hardware metrics, receive native notifications, or persist settings like a packaged desktop app. The preview also loads fonts and Tailwind CSS from external CDNs, so those resources need an internet connection.
+The preview is a browser-side interaction model. It remains unchanged and is not the native application.
 
-> The HTML preview still uses the temporary title “LuminaOS”. The repository and product name used by these project documents is “NolthirNotch”.
+## Current implementation
 
-## Product scope
+- Transparent, borderless, always-on-top native Notch window.
+- Collapsed and expanded Notch states.
+- Native window resizing and top-center placement on the primary monitor.
+- Overview, Media, Tasks, Focus Timer, and Settings pages.
+- Local task and appearance persistence.
+- Keyboard shortcut: Alt+N to toggle, Escape to collapse.
+- Browser development fallback for UI work.
 
-- Dynamic Notch with overview, media, notifications, agenda, tasks, timers, hydration, prayer times, and AI command surfaces.
-- Floating Dock, app launcher, window previews, and workspace-oriented controls.
-- Desktop widget board with editable layout.
-- Quick Settings for common system controls.
-- Utility modules and a configurable settings experience.
-- Native Windows integration as a required implementation layer, not something the HTML preview already provides.
+The Media page is demo-only. Windows media sessions, notification access, live hardware data, Dock, and Quick Settings are not connected yet.
+
+## Run on Windows
+
+### Requirements
+
+- Node.js 20.19 or newer.
+- Rust stable with the MSVC toolchain.
+- Microsoft C++ Build Tools (Desktop development with C++).
+- Microsoft Edge WebView2 Runtime.
+
+### Install and launch
+
+```powershell
+npm install
+npm run tauri:dev
+```
+
+Run only the frontend in a browser:
+
+```powershell
+npm run dev
+```
+
+Build a Windows installer:
+
+```powershell
+npm run tauri:build
+```
+
+See [Development Setup](./docs/DEVELOPMENT.md) for the complete instructions.
 
 ## Documentation
 
-- [Product specification](./docs/PRODUCT_SPEC.md) — product goals, experience surfaces, and scope boundaries.
-- [Feature catalogue](./docs/FEATURES.md) — the preview feature inventory and expected behavior.
-- [Architecture](./docs/ARCHITECTURE.md) — proposed application boundaries and Windows integration contracts.
-- [Roadmap](./docs/ROADMAP.md) — implementation stages and acceptance criteria.
+- [Product specification](./docs/PRODUCT_SPEC.md)
+- [Feature catalogue](./docs/FEATURES.md)
+- [Architecture](./docs/ARCHITECTURE.md)
+- [Development setup](./docs/DEVELOPMENT.md)
+- [Roadmap](./docs/ROADMAP.md)
 
-## Current status
+## Project status
 
 | Area | Status |
 | --- | --- |
-| Interactive visual prototype | Available |
-| Product and feature documentation | In progress |
-| Native desktop shell | Not started |
-| Windows API integration | Not started |
-| Persistent settings and data | Not started |
-| Packaging and installer | Not started |
+| HTML design reference | Available |
+| Native Tauri shell | Implemented, needs Windows build verification |
+| Dynamic Notch window | Initial implementation |
+| Tasks and focus timer | Local UI implementation |
+| Windows media integration | Not started |
+| Windows notifications and device metrics | Not started |
+| Dock, widgets, and Quick Settings | Not started |
+| Installer verification | Not started |
 
 ## Development principle
 
-Treat the existing HTML preview as the current UX reference. Preserve its recognizable interaction model and refine it deliberately. Do not replace it with a generic dashboard or claim a simulated control is a working Windows integration.
+Preserve the existing visual direction and build native behavior behind explicit integration boundaries. Do not treat simulated UI state as live Windows system state.

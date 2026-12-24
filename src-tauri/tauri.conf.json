@@ -26,18 +26,14 @@
       }
     ],
     "security": {
-      "capabilities": [
-        "default"
-      ]
+      "capabilities": ["default"]
     }
   },
   "bundle": {
     "active": true,
-    "targets": [
-      "nsis"
-    ],
+    "targets": ["nsis"],
     "category": "Productivity",
     "shortDescription": "A Windows desktop companion with Dynamic Notch, Dock, and widgets",
-    "icon": []
+    "icon": ["icons/icon.ico"]
   }
 }

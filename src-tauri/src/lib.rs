@@ -220,7 +220,7 @@ fn native_battery_status() -> (Option<u8>, bool) {
 #[cfg(windows)]
 fn native_running_windows() -> Vec<RunningWindow> {
     use windows_sys::Win32::{
-        Foundation::{CloseHandle, BOOL, HWND, LPARAM},
+        Foundation::{CloseHandle, HWND, LPARAM},
         System::Threading::{
             GetCurrentProcessId, OpenProcess, QueryFullProcessImageNameW,
             PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION,
@@ -254,7 +254,7 @@ fn native_running_windows() -> Vec<RunningWindow> {
         }
     }
 
-    unsafe extern "system" fn collect(hwnd: HWND, parameter: LPARAM) -> BOOL {
+    unsafe extern "system" fn collect(hwnd: HWND, parameter: LPARAM) -> i32 {
         let windows = &mut *(parameter as *mut Vec<RunningWindow>);
         if IsWindowVisible(hwnd) == 0 {
             return 1;
